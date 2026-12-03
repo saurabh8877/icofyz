@@ -20,11 +20,17 @@ const missing=required.filter(k=>!process.env[k]);
 if(missing.length || process.env.SESSION_SECRET?.length<32) {
   throw new Error(`Missing required environment variables or short SESSION_SECRET: ${missing.join(', ') || 'SESSION_SECRET must be 32+ chars'}.`);
 }
-const pool=mysql.createPool({
- host:process.env.DB_HOST, port:Number(process.env.DB_PORT), user:process.env.DB_USER,
- password:process.env.DB_PASSWORD, database:process.env.DB_NAME,
- waitForConnections:true, connectionLimit:10, queueLimit:0,
- charset:'utf8mb4'
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || '3306'),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  ssl: { rejectUnauthorized: false },
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  charset: 'utf8mb4'
 });
 const uploadDir=path.resolve(process.env.UPLOAD_DIR || path.join(__dirname,'uploads'));
 const distDir=path.resolve(__dirname,'../dist');
@@ -93,7 +99,8 @@ app.post('/api/customer/register',customerLimiter,requireCsrf,asyncRoute(async(q
 }));
 app.post('/api/customer/login',customerLimiter,requireCsrf,asyncRoute(async(q,s)=>{
  const email=String(q.body.email||'').trim().toLowerCase(),password=String(q.body.password||'');
- const [rows]=await pool.execute('SELECT id,full_name,email,business_name,business_type,password_hash FROM customers WHERE email=? LIMIT 1',[email]);
+ const [rows]=await pool.execute('SELECT id, full_name, email, business_name, business_type, password_hash, status FROM customers WHERE email = ? LIMIT 1',
+  [email]);
  const customer=rows[0];
  if(!customer || !(await bcrypt.compare(password,customer.password_hash))) return s.status(401).json({error:'Email or password is incorrect.'});
  if(customer.status!=='active') return s.status(403).json({error:'This account is not active. Please contact iCoFyz support.'});
