@@ -14,7 +14,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
-const app=express(), port=Number(process.env.PORT||4000), production=process.env.NODE_ENV==='production';
+const app = express();
+const port = Number(process.env.PORT);
+
+const production = process.env.NODE_ENV === 'production';
+
+if (!Number.isInteger(port) || port <= 0) {
+  throw new Error('Invalid or missing PORT environment variable');
+}
 const required=['DB_HOST','DB_PORT','DB_NAME','DB_USER','DB_PASSWORD','SESSION_SECRET'];
 const missing=required.filter(k=>!process.env[k]);
 if(missing.length || process.env.SESSION_SECRET?.length<32) {
