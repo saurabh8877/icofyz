@@ -1,6 +1,4 @@
 import 'dotenv/config';
-import { site, plans, regions } from '../config/site.js';
-import { mailReady, sendEnquiry } from './mailer.js';
 import express from 'express';
 import session from 'express-session';
 import mysql from 'mysql2/promise';
@@ -43,10 +41,6 @@ const pool = mysql.createPool({
 });
 const uploadDir=path.resolve(process.env.UPLOAD_DIR || path.join(__dirname,'uploads'));
 const distDir=path.resolve(__dirname,'../dist');
-const publicDir=path.resolve(__dirname,'../public');
-const viewsDir=path.resolve(__dirname,'../views');
-app.set('view engine','ejs');
-app.set('views',viewsDir);
 await fs.mkdir(uploadDir,{recursive:true});
 app.set('trust proxy', production ? 1 : false);
 app.disable('x-powered-by');
@@ -59,7 +53,6 @@ app.use(helmet({crossOriginResourcePolicy:{policy:'same-site'},contentSecurityPo
 }}));
 app.use(express.json({limit:'1mb'}));
 app.use('/uploads',express.static(uploadDir,{fallthrough:false,immutable:true,maxAge:'7d'}));
-app.use(express.static(publicDir,{maxAge:production?'1h':0}));
 
 await pool.execute(`CREATE TABLE IF NOT EXISTS user_sessions (
  session_id VARCHAR(128) NOT NULL PRIMARY KEY,
@@ -189,42 +182,8 @@ app.delete('/api/:type/:id',requireAuth,requireCsrf,asyncRoute(async(q,s)=>{
  const [r]=await pool.execute('DELETE FROM content_items WHERE id=? AND collection=?',[q.params.id,q.params.type]);
  if(!r.affectedRows)return s.sendStatus(404);s.json({ok:true});
 }));
-// AI Agent website enquiry form (SMTP delivery).
-const contactLimiter=rateLimit({
- windowMs:15*60*1000,limit:5,standardHeaders:true,legacyHeaders:false,
- message:{ok:false,error:'Too many messages. Please try again after some time.'}
-});
-const cleanContactLine=(value,max)=>String(value??'').replace(/[\u0000-\u001f\u007f]+/g,' ').trim().slice(0,max);
-app.post('/api/contact',contactLimiter,asyncRoute(async(q,s)=>{
- const b=q.body||{};
- if(String(b.website||'').trim()) return s.json({ok:true});
- const first=cleanContactLine(b.first,80);
- const last=cleanContactLine(b.last,80);
- const email=cleanContactLine(b.email,200);
- const phone=cleanContactLine(b.phone,40);
- const region=cleanContactLine(b.region,40);
- const message=String(b.message??'').trim().slice(0,5000);
- if(!first||!last||!message||!regions.includes(region)||!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
-  return s.status(400).json({ok:false,error:'Please check the form and try again.'});
- }
- if(!mailReady) {
-  console.error('Contact form: SMTP settings are missing; enquiry not sent.');
-  return s.status(503).json({ok:false,error:'Mail is not set up yet. Please email '+(process.env.CONTACT_TO||site.email)+'.'});
- }
- try {
-  await sendEnquiry(process.env.CONTACT_TO||site.email,{name:first+' '+last,email,phone,region,message});
-  return s.json({ok:true});
- } catch(err) {
-  console.error('Contact form: SMTP delivery failed:',err.message);
-  return s.status(502).json({ok:false,error:'The message could not be sent. Please try again or email '+(process.env.CONTACT_TO||site.email)+'.'});
- }
-}));
 app.use('/api',(q,s)=>s.status(404).json({error:'API endpoint not found.'}));
 app.use(express.static(distDir,{index:false,fallthrough:true,maxAge:production?'1h':0}));
-// Public homepage: iCoFyz AI Agent services landing page.
-app.get(['/', '/ai-agents'],(q,s)=>s.render('index',{
- site,plans,regions,contactTo:process.env.CONTACT_TO||site.email,year:new Date().getFullYear()
-}));
 app.get('*',(q,s,next)=>{
  if(q.path.startsWith('/api/') || q.path==='/api' || q.path.startsWith('/uploads/')) return next();
  s.sendFile(path.join(distDir,'index.html'),err=>{if(err)next(err);});
