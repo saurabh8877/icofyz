@@ -1,0 +1,143 @@
+<section class="band" id="contact">
+  <div class="in">
+    <div class="ask">
+      <div>
+        <div class="say">
+          <h2>Tell us what you want AI to do</h2>
+          <p>A rough idea is enough to start. We will help you work out whether it is worth building.</p>
+        </div>
+        <svg class="guide" viewBox="0 0 150 170" aria-hidden="true">
+          <path d="M75 34V16" stroke="#0b1240" stroke-width="6" />
+          <circle cx="75" cy="12" r="10" fill="#ff7a00" />
+          <path d="M28 170c0-32 18-50 47-50s47 18 47 50z" fill="#d90429" />
+          <rect x="16" y="34" width="118" height="86" rx="30" fill="#fff" stroke="#0b1240" stroke-width="6" />
+          <rect x="32" y="52" width="86" height="48" rx="23" fill="#0b1240" />
+          <g id="eyes2" fill="#fff">
+            <circle cx="59" cy="76" r="9" />
+            <circle cx="91" cy="76" r="9" />
+          </g>
+        </svg>
+      </div>
+      <form id="f" data-to="<%= contactTo %>">
+        <div class="paper">
+          <div class="post">
+            <p>To<b>iCoFyz.ai</b>Noida, India and Loughton, UK</p>
+            <svg class="stamp" viewBox="0 0 190 124" aria-hidden="true">
+              <rect
+                x="96"
+                y="4"
+                width="90"
+                height="112"
+                fill="#fff"
+                stroke="#c9cde0"
+                stroke-width="3"
+                stroke-dasharray="1 7"
+                stroke-linecap="round"
+              />
+              <rect x="103" y="11" width="76" height="98" fill="#ff7200" />
+              <path d="M141 36V27" stroke="#0b1240" stroke-width="3" />
+              <circle cx="141" cy="24" r="5" fill="#fff" />
+              <rect x="117" y="35" width="48" height="36" rx="12" fill="#fff" stroke="#0b1240" stroke-width="3" />
+              <rect x="123" y="42" width="36" height="20" rx="10" fill="#0b1240" />
+              <circle cx="134" cy="52" r="4" fill="#fff" />
+              <circle cx="148" cy="52" r="4" fill="#fff" />
+              <path d="M121 92c0-14 8-19 20-19s20 5 20 19z" fill="#d90429" />
+              <text
+                x="141"
+                y="105"
+                text-anchor="middle"
+                font-family="Figtree,sans-serif"
+                font-weight="700"
+                font-size="12"
+                fill="#0b1240"
+              >
+                AI mail
+              </text>
+              <g fill="none" stroke="#07176b" stroke-width="2.5" opacity=".75">
+                <circle cx="66" cy="62" r="33" />
+                <circle cx="66" cy="62" r="25" />
+                <path
+                  d="M99 46c9-6 15 6 24 0s15 6 24 0M101 58c9-6 15 6 24 0s15 6 24 0M100 70c9-6 15 6 24 0s15 6 24 0"
+                />
+              </g>
+              <text
+                x="66"
+                y="67"
+                text-anchor="middle"
+                font-family="Montserrat,sans-serif"
+                font-style="italic"
+                font-weight="800"
+                font-size="13"
+                fill="#07176b"
+              >
+                iCoFyz
+              </text>
+            </svg>
+          </div>
+          <div class="fields">
+            <label>First name<input id="first" autocomplete="given-name" required /></label>
+            <label>Last name<input id="last" autocomplete="family-name" required /></label>
+            <label
+              >Work email<input id="email" type="email" placeholder="you@company.com" autocomplete="email" required
+            /></label>
+            <label
+              ><span>Phone <small>(optional)</small></span
+              ><input id="phone" type="tel" autocomplete="tel"
+            /></label>
+            <label class="w"
+              >Region<select id="region" required>
+                <option value="">Select your region</option>
+                <% regions.forEach((r) => { %><option><%= r %></option><% }) %>
+              </select></label
+            >
+            <label class="w"
+              >What do you want AI to do?<textarea
+                id="help"
+                rows="3"
+                placeholder="Write it in your own words. One or two lines are enough."
+                required
+              ></textarea>
+            </label>
+            <div class="ideas">
+              <p>Not sure what to write? Tap one to start:</p>
+              <div id="ideas"></div>
+            </div>
+            <label class="trap" aria-hidden="true"
+              >Leave this empty<input id="website" tabindex="-1" autocomplete="off"
+            /></label>
+            <button class="btn">
+              <span id="go">Send message</span
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l14 2-14 2z" /></svg>
+            </button>
+          </div>
+          <div id="msg" role="status"></div>
+        </div>
+      </form>
+    </div>
+    <dl class="reach">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:<%= contactTo %>"><%= contactTo %></a></dd>
+      </div>
+      <div>
+        <dt>India, Noida</dt>
+        <dd>
+          <a href="tel:+919354318071">+91 93543 18071</a> (<a href="https://wa.me/919354318071">WhatsApp</a>)<br /><a
+            href="tel:+918542064103"
+            >+91 85420 64103</a
+          >
+        </dd>
+      </div>
+      <div>
+        <dt>United Kingdom</dt>
+        <dd>
+          Sterling House, Langston Rd,<br />Loughton IG10 3TS<br /><a href="tel:+442085088008">+44 20 8508 8008</a>
+        </dd>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/company/icofyz/">linkedin.com/company/icofyz</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+<section class="band" id="package">
+  <div class="in">
+    <div class="top">
+      <h2>The iCoFyz Agent Package</h2>
+      <p class="lead">You look after the use case. We look after the AI, for one fixed monthly fee.</p>
+    </div>
+    <div class="net">
+      <p class="live" id="live" role="status"></p>
+      <div class="count" aria-hidden="true">
+        <p class="big">
+          <b id="num">0</b><span>of 20 agents<br />activated</span>
+        </p>
+        <div class="bar" id="bar">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="pl" id="pl"></p>
+      </div>
+      <canvas id="net" aria-hidden="true"></canvas>
+    </div>
+    <div class="tiers" id="tabs"><% plans.forEach((p, i) => { %>
+<article class="tier t<%= i %>" data-i="<%= i %>">
+  <div class="cc">
+    <header>
+      <h3><%= p.name %></h3>
+      <span class="st" aria-hidden="true"><%= '★'.repeat(i + 1) %></span
+      ><span class="sel"
+        ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 5" /></svg>Selected</span
+      >
+    </header>
+    <div class="mid">
+      <svg class="chip" viewBox="0 0 54 40" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="51" height="37" rx="8" fill="#f3cf72" stroke="#8a6414" stroke-width="2" />
+        <path d="M1 14h17M1 26h17M36 14h17M36 26h17M18 2v36M36 2v36" stroke="#8a6414" stroke-width="2" />
+      </svg>
+      <p class="n">Up to<b><%= p.agents %></b>agents</p>
+    </div>
+    <dl>
+      <div>
+        <dt>Build time</dt>
+        <dd><%= p.buildMonths %> months</dd>
+      </div>
+      <div>
+        <dt>Full term</dt>
+        <dd><%= p.termMonths %> months</dd>
+      </div>
+      <div>
+        <dt>Governance</dt>
+        <dd><%= p.governance %></dd>
+      </div>
+    </dl>
+  </div>
+  <button type="button">Choose <%= p.name %></button>
+</article>
+<% }) %></div>
+    <div class="two">
+      <div>
+        <h3>Included in every plan</h3>
+        <ul>
+          <li>A discovery workshop at no cost, before you commit</li>
+          <li>A dedicated team: architect, project manager, AI engineers and a domain specialist</li>
+          <li>A record for each agent covering its access, compliance, drift and retraining</li>
+          <li>An audit log of what every agent does</li>
+          <li>Ownership of your agents, data and outputs</li>
+        </ul>
+      </div>
+      <div class="sep">
+        <h3>Billed separately</h3>
+        <ul>
+          <li>Getting your data ready for AI</li>
+          <li>Cloud hosting, compute and infrastructure</li>
+          <li>Third-party licences</li>
+          <li>Model and API usage, passed on at actual cost</li>
+        </ul>
+      </div>
+    </div>
+    <div class="how">
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 3 7.500 12 12l9-4.500zM3 12l9 4.500 9-4.500M3 16.500 12 21l9-4.500" />
+        </svg>
+        <h3>Build</h3>
+        <p>We find the use cases worth doing, design them and put the agents into production.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg>
+        <h3>Manage</h3>
+        <p>We watch every agent against agreed service levels, catch drift early and retrain when needed.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 7-9M15 7h6v6" /></svg>
+        <h3>Upgrade</h3>
+        <p>When a better model comes along, we test it and move your agents across.</p>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What do you need from our side?</summary>
+        <p>
+          Three people: a sponsor who can take decisions, a product owner who knows the process, and someone who knows
+          your data and systems.
+        </p>
+      </details>
+      <details>
+        <summary>Will it work with the systems we already have?</summary>
+        <p>
+          That is the idea. Agents connect to your existing ERP, CRM, cloud and data platforms. We check the specifics
+          in the discovery workshop.
+        </p>
+      </details>
+      <details>
+        <summary>Are we locked in to one AI model?</summary>
+        <p>No. Agents are designed to be portable, so they can move to a different model later.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="plans"><%- JSON.stringify(plans).replace(/</g, "\\u003c") %></script>
