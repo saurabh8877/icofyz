@@ -106,3 +106,23 @@ The homepage category tiles and Trending on iCoFyz product cards now use locally
 The storefront provides customer registration and login separately from the CMS administrator login. Customer records are stored in the GoDaddy MySQL database in the `customers` table; passwords are hashed with bcrypt. Registration requires a name, business name, account type, email, and a password of at least 12 characters. Customer sessions use the application's existing secure session store and are distinct from administrator authorization.
 
 Set `SESSION_SECRET` in GoDaddy Secrets (32+ characters). GoDaddy automatically supplies `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`. The schema is applied by the server at startup. Email verification, password reset, and transactional email are not included yet and require an email provider integration.
+
+## iCoFyz.ai website
+
+The AI website is part of this project and uses the same server.
+
+- It is always at `/ai`. It is also the first page on `icofyz.ai` and `www.icofyz.ai`, once those domains point to this app (`AI_HOSTS`).
+- To open it first on every domain, set the secret `HOME_PAGE` to `ai`. The marketplace is then at `/shop`. `/admin` does not change.
+- It has its own styles, so it does not affect the marketplace. The CMS in `/admin` does not edit it.
+
+| File | What it has |
+| --- | --- |
+| `ai.html` | All the text and sections |
+| `src/ai/config.js` | Silver, Gold and Platinum: agents and months |
+| `src/ai/style.css` | Styling |
+| `src/ai/main.js` | Animations, plan selection, menu, contact form |
+| `server/ai-contact.js` | Checks the form and sends the email |
+
+### Contact form email
+
+Messages go to `CONTACT_TO` (contactus@icofyz.com if not set). Add `SMTP_HOST`, `SMTP_PORT` (587 or 465), `SMTP_USER` and `SMTP_PASS` in GoDaddy **Settings → Secrets**, for Preview and for Publish. Your email provider gives these values. Until they are set, visitors see a link that opens their own email app.

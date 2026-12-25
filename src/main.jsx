@@ -50,13 +50,14 @@ function applyVisualSettings(settings) {
   if (Array.isArray(settings.navigation) && settings.navigation.length) {
     const nav = document.querySelector('.head-links');
     if (nav) {
-      const keep = [...nav.querySelectorAll('[data-open], .btn')];
+      const keep = [...nav.querySelectorAll('[data-open], .btn, [data-keep]')];
       nav.replaceChildren();
       settings.navigation.forEach(item => {
         if (!item.label || !item.url) return;
         const a = document.createElement('a');
         a.textContent = item.label;
-        a.href = item.url;
+        // At /shop (when iCoFyz.ai is the home page) menu links stay inside the shop
+        a.href = location.pathname.startsWith('/shop') ? item.url.replace(/^\/(?=#|$)/, '/shop') : item.url;
         nav.appendChild(a);
       });
       keep.forEach(a => nav.appendChild(a));
@@ -284,6 +285,17 @@ function installCustomerAccounts() {
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.firstChild)close();});
 }
 
+// Local time at each office, shown on the contact cards
+function startOfficeClocks() {
+  const tell = () => document.querySelectorAll('.reach [data-tz]').forEach(el => {
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date()) + ' now';
+    } catch { /* keep the place name */ }
+  });
+  tell();
+  setInterval(tell, 20000);
+}
+
 function IcofyzPage() {
   const initialized = useRef(false);
 
@@ -305,6 +317,7 @@ function IcofyzPage() {
       ensureStorefrontVisuals();
       applyVisualSettings(cms?.settings || {});
       installCustomerAccounts();
+      startOfficeClocks();
     });
     return () => { cancelled = true; };
   }, []);

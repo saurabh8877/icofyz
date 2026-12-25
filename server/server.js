@@ -12,6 +12,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {addAiContact} from './ai-contact.js';
 
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -83,6 +84,7 @@ const requireCsrf=(req,res,next)=>{
 };
 const parseJson=value=>typeof value==='string'?JSON.parse(value):value;
 app.get('/api/health',asyncRoute(async(_q,s)=>{await pool.query('SELECT 1');s.json({ok:true,database:'connected'});}));
+addAiContact(app);
 app.get('/api/auth/csrf',(q,s)=>{q.session.csrfToken ||= crypto.randomBytes(32).toString('hex');s.json({csrfToken:q.session.csrfToken});});
 
 // Customer accounts are separate from CMS administrator accounts.
@@ -182,6 +184,13 @@ app.delete('/api/:type/:id',requireAuth,requireCsrf,asyncRoute(async(q,s)=>{
  const [r]=await pool.execute('DELETE FROM content_items WHERE id=? AND collection=?',[q.params.id,q.params.type]);
  if(!r.affectedRows)return s.sendStatus(404);s.json({ok:true});
 }));
+// iCoFyz.ai website: always at /ai. It also opens at / on the AI_HOSTS domains, or everywhere when HOME_PAGE=ai.
+// The marketplace stays at / otherwise, and is always at /shop.
+const aiHosts=new Set((process.env.AI_HOSTS||'icofyz.ai,www.icofyz.ai').split(',').map(h=>h.trim().toLowerCase()).filter(Boolean));
+const aiFirst=String(process.env.HOME_PAGE||'').trim().toLowerCase()==='ai';
+const sendAi=(_q,s,next)=>s.sendFile(path.join(distDir,'ai.html'),err=>{if(err)next(err);});
+app.get('/ai',sendAi);
+app.get('/',(q,s,next)=>aiFirst||aiHosts.has(q.hostname?.toLowerCase())?sendAi(q,s,next):next());
 app.use('/api',(q,s)=>s.status(404).json({error:'API endpoint not found.'}));
 app.use(express.static(distDir,{index:false,fallthrough:true,maxAge:production?'1h':0}));
 app.get('*',(q,s,next)=>{

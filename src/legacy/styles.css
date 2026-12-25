@@ -929,3 +929,26 @@ header .logo.original-logo img {
 .cms-promo-card span{display:flex;flex-direction:column;gap:5px;padding:0 14px 15px}
 .cms-promo-card strong{font-weight:700}.cms-promo-card small{color:#777}
 .cms-footer-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}.cms-footer-links a{color:inherit;text-decoration:none;font-size:12px}
+
+/* AI Agents menu link: shown only when there is room for the Cart button beside it */
+@media(max-width:1340px){.head-links a[data-keep]{display:none!important}}
+
+/* Contact cards */
+.reach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:48px 0 0;padding:0;list-style:none}
+.reach li{position:relative;display:flex;flex-direction:column;padding:22px 20px 20px;border:1px solid var(--line);border-radius:10px 26px 10px 26px;background:#fff;box-shadow:0 8px 22px #0b12400f;transition:transform .25s,box-shadow .25s,border-color .25s}
+.reach li:hover{transform:translateY(-4px);border-color:#f3a9b5;box-shadow:0 16px 32px #0b124021}
+.reach .top2{display:flex;align-items:center;gap:12px;margin-bottom:14px}.reach .ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:8px 16px 8px 16px;background:linear-gradient(135deg,#f2334f,#b80322)}
+.reach svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.reach .ico svg{width:23px;height:23px;stroke:#fff}
+.reach h3{font-size:18px;font-weight:800}.reach .tm{display:block;margin-top:3px;font:500 14px/1.3 Inter,sans-serif;color:#5b607c}
+.reach p{margin:0 0 8px;line-height:1.5}.reach .ln{display:flex;align-items:center;gap:9px;min-height:36px;font-weight:600;font-size:16.5px;text-decoration:none;white-space:nowrap}.reach .ln svg{width:17px;height:17px;color:#d90429}.reach .ln:hover{color:#d90429;text-decoration:underline;text-underline-offset:4px}
+.reach .do{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:auto;border:1.5px solid #d90429;border-radius:12px;color:#d90429;font-weight:700;font-size:16px;text-decoration:none;transition:background-color .2s,color .2s}.reach .do:hover{background:#d90429;color:#fff}.reach .do.chat{border-color:#0b7a42;background:#0b7a42;color:#fff}.reach .do.chat:hover{background:#086234}
+.reach .gap{flex:1;min-height:12px}.reach h3{font-family:Montserrat,sans-serif;color:var(--navy);line-height:1.2}.reach p{font-size:15.5px;color:#454b70}.reach .ln{color:var(--navy)}
+@media(max-width:1100px){.reach{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.reach{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px}}
+
+/* Contact section with the iCoFyz.ai logo */
+.reach-head{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.reach-head h2{margin:10px 0 8px;font-size:clamp(32px,4vw,46px);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:var(--navy)}
+.reach-head p{max-width:520px;color:var(--muted);font-size:16px}.reach-head .c2-kicker{color:#d90429}
+.ai-logo{display:block;flex:none;height:auto}.reach-head .ai-logo{width:250px}
+.foot .ailogobox{display:inline-block;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12)}.foot .ailogobox .ai-logo{width:auto;height:60px}
+@media(max-width:700px){.reach-head{flex-direction:column-reverse;align-items:flex-start;gap:18px}.reach-head .ai-logo{width:200px}}
