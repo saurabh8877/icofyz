@@ -23,9 +23,11 @@ app.use((req, res, next) => {
   res.set({
     'Content-Security-Policy': [
       "default-src 'self'",
-      "style-src 'self' https://fonts.googleapis.com",
-      'font-src https://fonts.gstatic.com',
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "script-src 'self' 'unsafe-inline'",
+      "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data:",
+      "connect-src 'self'",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
